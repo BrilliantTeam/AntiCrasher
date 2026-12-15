@@ -8,7 +8,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import net.craftsupport.anticrasher.AntiCrasher;
 import net.craftsupport.anticrasher.utils.utils;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permissible;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -33,7 +33,7 @@ public class TabCompleteListener implements PacketListener {
             WrapperPlayClientTabComplete wrapper = new WrapperPlayClientTabComplete(event);
             String text = wrapper.getText();
             final int length = text.length();
-            Player player = (Player) event.getPlayer();
+            Permissible player = (Permissible) event.getPlayer();
 
             // general length limit
             if (length > 256 && !player.hasPermission("anticrasher.bypass")) {
